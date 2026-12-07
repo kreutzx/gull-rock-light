@@ -9,6 +9,8 @@
 //
 // Run it locally before submitting:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// The local run is the rehearsal the scorer repeats: if the receipt below
+// prints and the pre-flight names no problem, the hand-in is whole.
 
 import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -83,7 +85,8 @@ try {
   writeFileSync(join(outputDir, 'dossier.json'), dossier);
   // A one-line receipt for the local run: what was handed in, and how big the dossier came out.
   const gameEntries = walk(join(outputDir, 'game')).length;
-  console.log(`main.ts: handed in ${gameEntries} game entries and a dossier of ${dossier.length} bytes to ${outputDir}`);
+  const shotCount = readdirSync(join(outputDir, 'screenshots')).filter((name) => !name.startsWith('.')).length;
+  console.log(`main.ts: handed in ${gameEntries} game entries and ${shotCount} screenshots, with a dossier of ${dossier.length} bytes, to ${outputDir}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   for (const problem of problems) console.error(`main.ts: ${problem}`);

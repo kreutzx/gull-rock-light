@@ -4,7 +4,7 @@
 
 import { PALETTE, SCENE_COTTAGE } from '../config.js';
 import { drawItemIcon, fillRoundRect, paintSeaView, paintStoneWall, paintWoodFloor } from '../paint.js';
-import { ITEM_CRANK, ITEM_MATCHES, ITEM_OIL_CAN_FULL, ITEM_SPECTACLES } from '../items.js';
+import { ITEM_CRANK, ITEM_LENS_CLOTH, ITEM_MATCHES, ITEM_OIL_CAN_FULL, ITEM_SPECTACLES } from '../items.js';
 import { PIPPA } from '../dialogue.js';
 
 const FLOOR_Y = 548;
@@ -116,6 +116,15 @@ function draw(ctx, state, t) {
   ctx.textAlign = 'center';
   ctx.fillText('down to the cottage', 95, 258);
   drawLamp(ctx, state, t);
+  // Grandma's lens cloth, on its brass hook beside the pedestal.
+  if (!state.flags.clothTaken) {
+    ctx.strokeStyle = PALETTE.brass;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(796, 322, 6, 0, Math.PI * 2);
+    ctx.stroke();
+    drawItemIcon(ctx, 'lens-cloth', 796, 356, 56);
+  }
   // The ledge where Bram left his spectacles.
   ctx.fillStyle = PALETTE.wood;
   ctx.fillRect(492, 436, 128, 12);
@@ -163,10 +172,22 @@ function hotspots(state) {
       x: 800, y: 92, w: 220, h: 300, standX: 800,
       act(api) {
         if (f.lampLit) api.say([[PIPPA, 'She burns. Steady and gold, the way Grandpa taught me.']]);
-        else if (f.lampFueled) api.say([[PIPPA, 'Full of oil. Now: a match to light her, and the crank to turn her.']]);
-        else api.say([[PIPPA, 'The lamp is dry as a bone. Oil first — then a match, then the crank to turn the lens.']]);
+        else if (f.lampFueled && !f.lensPolished) api.say([[PIPPA, 'Full of oil — but the lens wears a film of salt you could write your name in. Grandma\'s cloth first, then the match.']]);
+        else if (f.lampFueled) api.say([[PIPPA, 'Full of oil and polished clear. Now: a match to light her, and the crank to turn her.']]);
+        else if (!f.lensPolished) api.say([[PIPPA, 'The lamp is dry as a bone, and her lens is filmed with salt. Oil, a polish, a match — then the crank to turn her.']]);
+        else api.say([[PIPPA, 'Polished clear and waiting. Oil first — then a match, then the crank to turn the lens.']]);
       },
       useWith(item, api) {
+        if (item === ITEM_LENS_CLOTH && !f.lensPolished && !f.lampLit) {
+          f.lensPolished = true;
+          api.sfx.pickup();
+          api.solve('polish-the-lens');
+          api.say([
+            [PIPPA, 'Round and round, the way Grandma taught me — never scrub a lens, persuade it.'],
+            [PIPPA, 'There. Clear as the first day of spring. Now she\'ll shine properly.'],
+          ]);
+          return true;
+        }
         if (item === ITEM_OIL_CAN_FULL && !f.lampFueled) {
           api.consume(item);
           api.give('oil-can');
@@ -179,6 +200,11 @@ function hotspots(state) {
           if (!f.lampFueled) {
             api.sfx.denied();
             api.say([[PIPPA, 'No — a match in a dry lamp is a wasted match. Oil first.']]);
+            return true;
+          }
+          if (!f.lensPolished) {
+            api.sfx.denied();
+            api.say([[PIPPA, 'She\'d burn dim and sulky through that salt film. Grandma\'s rule: polish first, then flame. The cloth, Pippa.']]);
             return true;
           }
           f.lampLit = true;
@@ -195,6 +221,7 @@ function hotspots(state) {
           api.consume(item);
           f.crankFitted = true;
           api.sfx.unlock();
+          api.solve('fit-the-crank');
           api.say([
             [PIPPA, 'The crank seats home — click — and the lens begins to turn.'],
             [PIPPA, f.lampLit ? 'Light, and turning light! That is a lighthouse again!' : 'It turns... but a turning dark lens warns nobody. Flame next.'],
@@ -206,6 +233,37 @@ function hotspots(state) {
       },
     },
   ];
+  list.push({
+    id: 'log-book',
+    label: 'The keeper\'s log book',
+    x: 614, y: 430, w: 86, h: 40, standX: 640,
+    act(api) {
+      if (f.lampLit) {
+        api.say([
+          [PIPPA, 'Tonight\'s entry, in my best hand: "Lamp dark at dusk. Relit by P. — spectacles, one cat (bribed), lens polished. Boat safe."'],
+          [PIPPA, 'Grandpa will pretend he could have read it without his spectacles. I shall pretend to believe him.'],
+        ]);
+      } else {
+        api.say([
+          [PIPPA, 'The log book. Forty years of Grandma\'s hand, then Grandpa\'s, getting bigger as his eyes got worse.'],
+          [PIPPA, 'Last entry, in letters an inch tall: "LENS WANTS POLISHING. OIL LOW. CAT ON DRAWER AGAIN." He knew. He always knows.'],
+        ]);
+      }
+    },
+  });
+  if (!f.clothTaken) {
+    list.push({
+      id: 'take-cloth',
+      label: "Take Grandma's lens cloth",
+      x: 762, y: 316, w: 68, h: 76, standX: 780,
+      act(api) {
+        f.clothTaken = true;
+        api.give(ITEM_LENS_CLOTH);
+        api.sfx.pickup();
+        api.say([[PIPPA, 'Grandma\'s lens cloth, off its hook. Forty years of salt, seen off by this one square of linen.']]);
+      },
+    });
+  }
   if (!f.spectaclesTaken) {
     list.push({
       id: 'spectacles',

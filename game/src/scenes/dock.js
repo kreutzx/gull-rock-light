@@ -114,6 +114,16 @@ function draw(ctx, state, t) {
     ctx.fillStyle = PALETTE.woodDark;
     ctx.fillRect(px, 402, 18, 60);
   }
+  // The tide gauge: a tarred post in the water, banded in brass, that
+  // three generations of keepers have read their evenings by.
+  ctx.fillStyle = '#3a2c1c';
+  ctx.fillRect(596, 288, 16, 152);
+  ctx.fillStyle = PALETTE.brass;
+  for (const by of [316, 352, 388]) ctx.fillRect(594, by, 20, 5);
+  ctx.fillStyle = 'rgba(244,233,212,0.85)';
+  ctx.font = '700 11px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('TIDE', 604, 282);
   drawBoat(ctx, t);
   drawCrates(ctx, state);
   // The great oil barrel, stencilled for the lighthouse.
@@ -197,6 +207,15 @@ function hotspots(state) {
       act(api) {
         if (f.lampLit) api.say([[PIPPA, 'The beam walks the water, round and round. Somewhere out there, a captain is glad of it.']]);
         else api.say([[PIPPA, 'Grey-green and getting darker. The point is out there — and the boat, coming round it. Hurry, Pippa.']]);
+      },
+    },
+    {
+      id: 'tide-gauge',
+      label: 'The tide gauge',
+      x: 578, y: 272, w: 52, h: 168, standX: 545,
+      act(api) {
+        if (f.lampLit) api.say([[PIPPA, 'The gauge reads falling, and falling easy. A calm night for a lit rock. Grandpa will want it in the log.']]);
+        else api.say([[PIPPA, 'The gauge reads two bands down and falling. Low water by full dark — the mail boat will feel her way in by our light, or not at all.']]);
       },
     },
   ];

@@ -487,6 +487,32 @@ export function drawItemIcon(ctx, icon, cx, cy, size) {
       ctx.quadraticCurveTo(16, -4, 21, -12);
       ctx.fill();
     }
+  } else if (icon === 'lens-cloth') {
+    // A folded polishing cloth: cream linen, one brass corner ring, and the
+    // stitched initial of the grandmother who folded it last.
+    ctx.fillStyle = PALETTE.paper;
+    ctx.beginPath();
+    ctx.moveTo(-16, -12);
+    ctx.lineTo(14, -12);
+    ctx.lineTo(18, 10);
+    ctx.lineTo(-12, 14);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#c9b48c';
+    ctx.beginPath();
+    ctx.moveTo(-14, -2);
+    ctx.lineTo(16, -3);
+    ctx.moveTo(-13, 6);
+    ctx.lineTo(17, 4);
+    ctx.stroke();
+    ctx.strokeStyle = PALETTE.brass;
+    ctx.beginPath();
+    ctx.arc(15, -14, 4, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#9c4a3c';
+    ctx.font = '700 11px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('G', -2, 8);
   } else if (icon === 'crank-handle') {
     ctx.strokeStyle = '#4c545e';
     ctx.lineWidth = 5;

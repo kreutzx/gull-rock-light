@@ -14,6 +14,7 @@ export const ITEM_FISH = 'fish';
 export const ITEM_OIL_CAN = 'oil-can';
 export const ITEM_OIL_CAN_FULL = 'oil-can-full';
 export const ITEM_CRANK = 'crank-handle';
+export const ITEM_LENS_CLOTH = 'lens-cloth';
 
 export const ITEMS = {
   [ITEM_SPECTACLES]: {
@@ -55,6 +56,11 @@ export const ITEMS = {
     name: 'Crank Handle',
     icon: 'crank-handle',
     blurb: 'The handle that turns the lens. Without it the light stands still.',
+  },
+  [ITEM_LENS_CLOTH]: {
+    name: "Grandma's Lens Cloth",
+    icon: 'lens-cloth',
+    blurb: 'Linen, soft as breath, with Grandma\'s G stitched in red. Salt film fears it.',
   },
 };
 

@@ -3,8 +3,8 @@
 // shed gives up its secrets, the oil can and the crank handle.
 
 import { PALETTE, SCENE_COTTAGE, SCENE_DOCK } from '../config.js';
-import { drawHoot, drawItemIcon, fillRoundRect, gradientBand, paintSeaView } from '../paint.js';
-import { HOOT, PIPPA, hootTalk } from '../dialogue.js';
+import { drawHoot, drawItemIcon, drawMiso, fillRoundRect, gradientBand, paintSeaView } from '../paint.js';
+import { HOOT, MISO, PIPPA, hootTalk } from '../dialogue.js';
 import { ITEM_CRANK, ITEM_OIL_CAN, ITEM_SHED_KEY } from '../items.js';
 
 const FLOOR_Y = 556;
@@ -102,7 +102,27 @@ function draw(ctx, state, t) {
   ctx.fillRect(330, 420, 580, 9);
   ctx.fillRect(330, 446, 580, 9);
   drawHoot(ctx, 700, 420, { blink: Math.sin(t * 0.8 + 2) > 0.96 });
+  // Grandma's flowerbed along the fence: marigolds and something purple
+  // that has outlived three gardeners.
+  for (let i = 0; i < 16; i += 1) {
+    const fx = 352 + i * 34;
+    const fy = 478 + ((i * 7) % 13);
+    ctx.strokeStyle = '#3c5c36';
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.moveTo(fx, fy + 8);
+    ctx.lineTo(fx, fy - 2);
+    ctx.stroke();
+    ctx.fillStyle = i % 3 === 0 ? '#8f7fc4' : '#e8a13c';
+    ctx.beginPath();
+    ctx.arc(fx, fy - 5, 4.4, 0, Math.PI * 2);
+    ctx.fill();
+  }
   drawShed(ctx, state);
+  // Once bribed, Miso follows Pippa out — for the company, she says. The
+  // fish is gone, but hope, like a cat, is persistent. She takes the rain
+  // barrel for her garden throne: the warmest seat with a sea view.
+  if (state.flags.catMoved) drawMiso(ctx, 763, 450, { awake: true });
   // The herb patch: rows of green commas in good brown earth.
   ctx.fillStyle = '#5d4630';
   fillRoundRect(ctx, 420, 512, 230, 66, 8, '#5d4630');
@@ -197,6 +217,22 @@ function hotspots(state) {
       act(api) { api.goto(SCENE_DOCK); },
     },
   ];
+  if (f.catMoved) {
+    list.push({
+      id: 'miso-garden',
+      label: 'Miso, following',
+      x: 716, y: 388, w: 96, h: 66, standX: 690,
+      act(api) {
+        state.met.miso = true;
+        api.sfx.purr();
+        api.say([
+          [PIPPA, 'You followed me out, and you\'ve taken the barrel for a throne. The fish is gone, your majesty — it lives in you now.'],
+          [MISO, 'Mrrp.'],
+          [PIPPA, 'Company, then. Very well. But the lamp room is keepers only.'],
+        ]);
+      },
+    });
+  }
   if (f.shedOpened && !f.canTaken) {
     list.push({
       id: 'take-oil-can',

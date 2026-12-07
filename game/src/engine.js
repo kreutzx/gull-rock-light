@@ -27,6 +27,7 @@ function objectiveFor(state) {
   if (!f.drawerOpened) return 'Open the parlour drawer. Mind Miso: she sleeps on it.';
   if (!f.shedOpened) return 'Unlock the garden shed with the iron key.';
   if (!f.canFilled) return 'Fill the oil can at the barrel down on the dock.';
+  if (!f.lensPolished) return 'Polish the lens clear with Grandma\'s cloth — it hangs by the lamp.';
   if (!f.lampLit) return 'Light the lamp: oil, then a match, then turn the lens with the crank.';
   return 'The light burns again.';
 }

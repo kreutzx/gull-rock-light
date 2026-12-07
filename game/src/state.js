@@ -21,6 +21,8 @@ export function newGameState() {
       crankTaken: false,
       fishTaken: false,
       canFilled: false,
+      clothTaken: false,
+      lensPolished: false,
       lampFueled: false,
       lampLit: false,
       crankFitted: false,

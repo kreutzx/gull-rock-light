@@ -34,8 +34,8 @@ export const SCENE_NAMES = {
  */
 export const GAME_FACTS = {
   scenes: 4,
-  items: 8,
-  puzzles: 6,
+  items: 9,
+  puzzles: 8,
 };
 
 /** Dusk over Gull Rock: deep sea blues against lamp-warm ambers. */

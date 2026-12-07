@@ -7,7 +7,7 @@
 // A line is [speaker, text]. An empty speaker is narration.
 
 import { hasItem } from './state.js';
-import { ITEM_FISH, ITEM_SPECTACLES } from './items.js';
+import { ITEM_FISH, ITEM_LENS_CLOTH, ITEM_SPECTACLES } from './items.js';
 
 export const PIPPA = 'Pippa';
 export const BRAM = 'Grandpa Bram';
@@ -30,6 +30,20 @@ export function bramTalk(state) {
       return [
         [BRAM, 'Still carrying that mackerel? Miso has dreamed of less.'],
         [PIPPA, 'It\'s for the drawer, Grandpa. A fair trade.'],
+      ];
+    }
+    if (hasItem(state, ITEM_LENS_CLOTH) && !f.lensPolished) {
+      return [
+        [BRAM, 'Is that your grandma\'s polishing cloth you\'ve got there? I\'d know that red G anywhere.'],
+        [PIPPA, 'Off its hook by the lamp, Grandpa. The lens is filmed with salt.'],
+        [BRAM, 'Then persuade it, don\'t scrub it. That was her whole method — with lenses, and with grandfathers.'],
+      ];
+    }
+    if (f.canFilled && !f.lampLit) {
+      return [
+        [BRAM, 'Oil aboard, by the smell of you. Then up you go, child: polish her clear, light her, and turn her.'],
+        [PIPPA, 'And you, Grandpa?'],
+        [BRAM, 'I shall keep the fire — and Miso — company. A keeper\'s work is mostly waiting well.'],
       ];
     }
     if (!f.drawerOpened) {
@@ -111,6 +125,7 @@ export function hootTalk(state) {
   else if (!f.drawerOpened) lines.push([HOOT, 'Cats sit on warm secrets. Bribe the cat, open the drawer.']);
   else if (!f.shedOpened) lines.push([HOOT, 'An iron key, a green shed. Even a gull could solve that one.']);
   else if (!f.canFilled) lines.push([HOOT, 'An empty can rattles. A full one sloshes. Yours, I hear, still rattles.']);
+  else if (!f.lensPolished) lines.push([HOOT, 'A dim lens is a shy light. The old keeper\'s cloth hangs by the lamp — wipe her clear, small keeper.']);
   else lines.push([HOOT, 'Oil, then flame, then turn the lens. In that order — like a story.']);
   return lines;
 }

@@ -24,7 +24,9 @@ export const PUZZLES = [
   'open-the-drawer',
   'open-the-shed',
   'fill-the-can',
+  'polish-the-lens',
   'light-the-lamp',
+  'fit-the-crank',
 ];
 
 /** The scene definition for an id. */

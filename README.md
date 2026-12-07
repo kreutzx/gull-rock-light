@@ -8,9 +8,10 @@ A point-and-click adventure in one evening. Pippa, the lantern-keeper's
 granddaughter, must relight the lighthouse before the mail boat rounds the
 point at dusk: fetch her grandpa's spectacles so he can read the tide note,
 bribe Miso the cat off the parlour drawer with a mackerel, unlock the
-garden shed, fill the oil can at the dock barrel — then oil, flame, and
-turn the lens. Four painted scenes, eight things to find, six puzzles, and
-two NPCs who remember what you have done.
+garden shed, fill the oil can at the dock barrel — then oil, polish the
+lens clear with Grandma's cloth, flame, and turn the lens. Four painted
+scenes, nine things to find, eight puzzles, and two NPCs who remember
+what you have done — plus a cat who follows you once she's been bribed.
 
 Everything is original and procedural: the art is canvas painting code, the
 music-box sound effects are synthesized WebAudio, and there are no assets
@@ -27,7 +28,7 @@ Click to walk and use · click an item in the strip, then where it belongs ·
 
 Screenshots are staged deterministically with the game's own shot
 director: serve the game and open `?shot=cover`, `?shot=cottage`,
-`?shot=dock` or `?shot=finale` (see `shots.json`).
+`?shot=garden` or `?shot=finale` (see `shots.json`).
 
 ## Hand it in
 

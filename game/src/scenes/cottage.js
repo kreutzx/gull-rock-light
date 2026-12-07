@@ -68,6 +68,78 @@ function draw(ctx, state, t) {
   ctx.fillRect(796, 288, 188, 12);
   drawHoot(ctx, 890, 288, { blink: Math.sin(t * 0.8) > 0.96 });
   paintWoodFloor(ctx, 0, 482, 1280, 138);
+  // The parlour wall, dressed: Grandma's preserve shelf, two framed
+  // sketches, and the clock that has kept Gull Rock time for fifty years.
+  ctx.fillStyle = PALETTE.woodDark;
+  ctx.fillRect(452, 168, 268, 10);
+  ctx.fillRect(470, 178, 8, 14);
+  ctx.fillRect(694, 178, 8, 14);
+  for (const [jx, jar] of [[492, '#9c4a3c'], [556, '#d9a441'], [620, '#5d7a3a']]) {
+    ctx.fillStyle = jar;
+    fillRoundRect(ctx, jx, 128, 38, 40, 6, jar);
+    ctx.fillStyle = PALETTE.woodDark;
+    ctx.fillRect(jx + 4, 120, 30, 9);
+    ctx.fillStyle = 'rgba(244,233,212,0.75)';
+    ctx.fillRect(jx + 8, 140, 22, 12);
+  }
+  // The sketches: the lighthouse in a gale, and Old Sorrel under sail.
+  for (const [px, py] of [[470, 216], [586, 208]]) {
+    ctx.fillStyle = PALETTE.woodDark;
+    ctx.fillRect(px - 5, py - 5, 84, 62);
+    ctx.fillStyle = PALETTE.paper;
+    ctx.fillRect(px, py, 74, 52);
+  }
+  ctx.fillStyle = PALETTE.skyMid;
+  ctx.fillRect(478, 246, 58, 14);
+  ctx.fillStyle = PALETTE.ink;
+  ctx.fillRect(498, 222, 8, 26);
+  ctx.fillStyle = PALETTE.lampGlow;
+  ctx.beginPath();
+  ctx.arc(502, 226, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#7fa8c4';
+  ctx.fillRect(594, 244, 58, 16);
+  ctx.fillStyle = '#7a3f2a';
+  ctx.beginPath();
+  ctx.moveTo(606, 244);
+  ctx.lineTo(640, 244);
+  ctx.lineTo(632, 254);
+  ctx.lineTo(612, 254);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = PALETTE.paper;
+  ctx.beginPath();
+  ctx.moveTo(622, 242);
+  ctx.lineTo(622, 222);
+  ctx.lineTo(636, 242);
+  ctx.closePath();
+  ctx.fill();
+  // The pendulum clock, ticking the dusk away.
+  ctx.fillStyle = PALETTE.woodDark;
+  fillRoundRect(ctx, 176, 118, 62, 176, 6, PALETTE.woodDark);
+  ctx.fillStyle = PALETTE.paper;
+  ctx.beginPath();
+  ctx.arc(207, 152, 24, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = PALETTE.ink;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.moveTo(207, 152);
+  ctx.lineTo(207, 136);
+  ctx.moveTo(207, 152);
+  ctx.lineTo(219, 158);
+  ctx.stroke();
+  const swing = Math.sin(t * 1.8) * 9;
+  ctx.strokeStyle = PALETTE.brass;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(207, 190);
+  ctx.lineTo(207 + swing, 262);
+  ctx.stroke();
+  ctx.fillStyle = PALETTE.brass;
+  ctx.beginPath();
+  ctx.arc(207 + swing, 268, 9, 0, Math.PI * 2);
+  ctx.fill();
   // A rag rug under the middle of the room.
   ctx.fillStyle = '#9c4a3c';
   ctx.beginPath();
@@ -212,6 +284,17 @@ function hotspots(state) {
         state.met.hoot = true;
         api.sfx.hoot();
         api.say(hootTalk(state), () => { if (f.lampLit) state.hootSeenLit = true; });
+      },
+    },
+    {
+      id: 'shelf',
+      label: 'Grandma\'s preserve shelf',
+      x: 448, y: 112, w: 280, h: 74, standX: 560,
+      act(api) {
+        api.say([
+          [PIPPA, 'Grandma\'s preserves. Plum. Quince. And one jar labelled DO NOT in her sternest hand.'],
+          [PIPPA, 'Nobody remembers what is in it. Grandpa says some jars are load-bearing.'],
+        ]);
       },
     },
     {
